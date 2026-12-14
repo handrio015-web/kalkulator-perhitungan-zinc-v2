@@ -25,7 +25,7 @@ jobs:
           java-version: "17"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Capacitor dependencies
         run: npm install
@@ -36,6 +36,9 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
 
       - name: Build Debug APK
         working-directory: android
