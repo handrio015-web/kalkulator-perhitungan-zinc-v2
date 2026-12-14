@@ -1,0 +1,8 @@
+{
+  "appId": "com.fumira.crczinc",
+  "appName": "FUMIRA CRC Zinc",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
