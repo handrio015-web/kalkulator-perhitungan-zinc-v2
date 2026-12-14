@@ -1,3 +1,5 @@
+name: Build Android APK with Capacitor
+
 on:
   push:
     branches: [ "main", "master" ]
@@ -11,15 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - - name: Setup Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: "20"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-  - name: Install Capacitor dependencies
-    run: npm install
-
-  
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -30,7 +28,7 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Capacitor dependencies
-        run: npm ci
+        run: npm install
 
       - name: Add Android platform if missing and sync web assets
         run: |
